@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 奇门遁甲AI解读</title>
+    <style>
+        :root {
+            /* 中国传统色彩方案 */
+            --bg: #f9f6f0;
+            --card: #ffffff;
+            --primary: #c53030;
+            --primary-dark: #9c1b1b;
+            --primary-light: #fdecec;
+            --gold: #e4a400;
+            --gold-light: #fff3cd;
+            --text: #2c2c2c;
+            --muted: #8a7c6a;
+            --border: #e8dfd2;
+            --shadow: 0 12px 30px rgba(44, 44, 44, 0.07);
+            --shadow-hover: 0 20px 40px rgba(44, 44, 44, 0.12);
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background: var(--bg);
+            background-image: 
+                radial-gradient(var(--border) 1px, transparent 1px),
+                radial-gradient(var(--border) 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-position: 0 0, 25px 25px;
+            font-family: 'Noto Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+        
+        .nav {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            padding: 24px 24px;
+            box-shadow: 0 4px 20px rgba(197, 48, 48, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        .nav-container {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .nav h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            font-family: 'Noto Serif SC', serif;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 40px auto 0;
+            padding: 0 20px;
+        }
+        
+        .auth-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .auth-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--gold));
+        }
+        
+        .auth-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 0 24px;
+            color: var(--primary-dark);
+            font-family: 'Noto Serif SC', serif;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            font-weight: 600;
+            color: var(--text);
+            display: block;
+            margin-bottom: 8px;
+            font-size: 15px;
+            transition: color 0.2s ease;
+        }
+        
+        input[type="text"], input[type="password"], input[type="email"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: #ffffff;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            color: var(--text);
+        }
+        
+        input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(197, 48, 48, 0.08);
+            background: #ffffff;
+        }
+        
+        input[type="text"]::placeholder, input[type="password"]::placeholder, input[type="email"]::placeholder {
+            color: var(--muted);
+            font-size: 14px;
+        }
+        
+        .captcha-group {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .captcha-image {
+            flex-shrink: 0;
+            width: 120px;
+            height: 40px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .captcha-image:hover {
+            border-color: var(--primary);
+        }
+        
+        .captcha-input {
+            flex: 1;
+        }
+        
+        button {
+            border: none;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(197, 48, 48, 0.25);
+            transition: all 0.3s ease;
+            font-size: 16px;
+            position: relative;
+            overflow: hidden;
+            margin-top: 8px;
+            width: 100%;
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.6s ease;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(197, 48, 48, 0.35);
+        }
+        
+        button:hover::before {
+            left: 100%;
+        }
+        
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 8px 20px rgba(197, 48, 48, 0.2);
+        }
+        
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            color: #dc2626;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        .auth-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+        
+        .auth-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+        
+        .auth-link a:hover {
+            color: var(--primary-dark);
+        }
+        
+        @media (max-width: 640px) {
+            .nav {
+                padding: 20px 16px;
+            }
+            
+            .nav h1 {
+                font-size: 20px;
+            }
+            
+            .container {
+                padding: 0 16px;
+                margin-top: 24px;
+            }
+            
+            .auth-card {
+                padding: 24px 16px;
+                border-radius: 14px;
+            }
+            
+            .auth-title {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+            
+            input[type="text"], input[type="password"], input[type="email"] {
+                padding: 12px 14px;
+                font-size: 14px;
+            }
+            
+            button {
+                padding: 12px 24px;
+                font-size: 15px;
+            }
+        }
+    </style>
+    <script>
+        // 页面加载完成后生成验证码
+        document.addEventListener('DOMContentLoaded', function() {
+            generateCaptcha();
+            
+            // 验证码点击刷新
+            document.getElementById('captchaImage').addEventListener('click', generateCaptcha);
+        });
+        
+        // 生成验证码
+        function generateCaptcha() {
+            fetch('/captcha')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('captchaImage').src = data.image;
+                    document.getElementById('captchaId').value = data.captcha_id;
+                })
+                .catch(error => {
+                    console.error('生成验证码失败:', error);
+                });
+        }
+    </script>
+</head>
+<body>
+<div class="nav">
+    <div class="nav-container">
+        <h1>奇门遁甲 AI 解卦</h1>
+    </div>
+</div>
+
+<div class="container">
+    <div class="auth-card">
+        <h2 class="auth-title">用户登录</h2>
+        
+        {% if error %}
+        <div class="error-message">{{ error }}</div>
+        {% endif %}
+        
+        <form action="/login" method="post">
+            <div class="form-group">
+                <label>用户名</label>
+                <input type="text" name="username" required placeholder="请输入用户名">
+            </div>
+            
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" name="password" required placeholder="请输入密码">
+            </div>
+            
+            <div class="form-group">
+                <label>验证码</label>
+                <div class="captcha-group">
+                    <div class="captcha-input">
+                        <input type="text" name="captcha" required placeholder="请输入验证码">
+                    </div>
+                    <img id="captchaImage" class="captcha-image" src="" alt="验证码">
+                    <input type="hidden" id="captchaId" name="captcha_id">
+                </div>
+            </div>
+            
+            <button type="submit">登录</button>
+        </form>
+        
+        <div class="auth-link">
+            还没有账号？ <a href="/register">立即注册</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
